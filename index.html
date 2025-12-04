@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부산 콘텐츠 기획 인터랙티브 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+        }
+        .insight-box {
+            background-color: #e0f2fe; /* Light Blue 100 */
+            border-left: 4px solid #0ea5e9; /* Sky Blue 500 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-2">부산 콘텐츠 기획 전략 가이드</h1>
+            <p class="text-lg text-gray-500">댓글 분석 기반, 성공적인 콘텐츠 아이디어를 선택하세요.</p>
+        </header>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">1. 기획 아이디어 선택</h2>
+            <div id="strategy-buttons" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Buttons will be generated here -->
+            </div>
+        </section>
+
+        <section id="detail-section" class="bg-white p-6 rounded-xl card-shadow border-t-4 border-indigo-500 hidden">
+            <h2 class="text-2xl font-bold text-indigo-600 mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+                <span id="detail-title"></span>
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">핵심 컨셉</h3>
+                <p id="detail-subtitle" class="text-gray-600 bg-gray-50 p-3 rounded-lg border"></p>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">기획 배경 (Rationale)</h3>
+                <p id="detail-rationale" class="text-gray-600"></p>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">주요 명소 (Key Locations)</h3>
+                <p id="detail-locations" class="text-gray-600"></p>
+            </div>
+
+            <div class="insight-box p-4 rounded-lg">
+                <h3 class="font-bold text-blue-800 mb-2 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM6 7a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H7z" clip-rule="evenodd" />
+                    </svg>
+                    댓글 인사이트 (Comment Analysis)
+                </h3>
+                <p id="detail-insight" class="text-blue-700 italic"></p>
+            </div>
+        </section>
+
+        <footer class="mt-10 text-center text-sm text-gray-400">
+            데이터 출처: 유튜브 댓글 CSV 분석 및 콘텐츠 기획 보고서
+        </footer>
+    </div>
+
+    <script>
+        const planningData = [
+            {
+                id: 'RATING',
+                title: "부산 '찐' 명소 랭킹전",
+                subtitle: "시청자 Pick: 다대포 vs 이기대 (투표 기반 콘텐츠)",
+                rationale: "기존 유명 관광지(해운대 등) 외 **'숨겨진 찐 명소'**에 대한 시청자들의 강한 선호 및 추천 의견이 다수 확인되었습니다. 시청자 참여 및 공감대 형성에 가장 효과적인 아이디어입니다.",
+                locations: "다대포 해수욕장, 이기대 해안 산책로, (다크호스: UN기념공원, 아홉산숲)",
+                insight: '“다들 해운대랑 오륙도 스카이워크만 가서 안타까웠어요.”, “\'다대포\', \'이기대가 진짜\'인데...”, “최애 여행지”, “백사장 폭 전국 최대”',
+                color: 'bg-red-500 hover:bg-red-600',
+                icon: '🏆'
+            },
+            {
+                id: 'THEME',
+                title: "테마별 맞춤 여행 코스",
+                subtitle: "낭만 야경 코스 vs 감성 & 인문학 코스 (동선 최적화)",
+                rationale: "부산의 다양한 매력(야경, 문화, 역사)을 **효율적인 동선**으로 엮어 실질적인 여행 정보를 제공합니다. 다양한 테마를 원하는 시청자들의 니즈를 충족시킵니다.",
+                locations: "낭만 야경: 광안리, 더베이 101, 송도 해상 케이블카. 감성 & 인문학: 흰여울 문화마을, 감천문화마을, 국립일제강제동원역사관.",
+                insight: '다양한 추천 장소(국제시장, 해동용궁사 등) 언급을 통해 효율적인 동선 구성에 대한 잠재적 니즈 확인.',
+                color: 'bg-green-500 hover:bg-green-600',
+                icon: '🗺️'
+            },
+            {
+                id: 'BUDGET',
+                title: "가성비 & 무료 체험",
+                subtitle: "입장료 0원, 만족도 100% 명소 모음 (예산 절약형)",
+                rationale: "**무료 입장**이 가능한 고퀄리티 명소를 집중 조명하여 예산에 민감한 시청자층(여행 계획자)을 공략합니다. 실용적인 정보 제공으로 유입률을 높일 수 있습니다.",
+                locations: "이기대 해안 산책로, 다대포 해수욕장, 국립해양박물관, 감천문화마을, 흰여울 문화마을.",
+                insight: '“좋은 정보 감사합니다” (실용적인 정보에 대한 감사), 가성비 높은 여행 계획에 대한 잠재적 관심 유도.',
+                color: 'bg-blue-500 hover:bg-blue-600',
+                icon: '💰'
+            }
+        ];
+
+        const buttonsContainer = document.getElementById('strategy-buttons');
+        const detailSection = document.getElementById('detail-section');
+        const detailTitle = document.getElementById('detail-title');
+        const detailSubtitle = document.getElementById('detail-subtitle');
+        const detailRationale = document.getElementById('detail-rationale');
+        const detailLocations = document.getElementById('detail-locations');
+        const detailInsight = document.getElementById('detail-insight');
+
+        // 버튼 생성 함수
+        function createButtons() {
+            planningData.forEach(item => {
+                const button = document.createElement('button');
+                button.className = `p-4 rounded-xl text-white font-bold transition duration-300 transform hover:scale-[1.02] card-shadow ${item.color}`;
+                button.innerHTML = `<span class="text-2xl">${item.icon}</span><br>${item.title}`;
+                button.dataset.id = item.id;
+                button.onclick = () => displayDetails(item.id);
+                buttonsContainer.appendChild(button);
+            });
+        }
+
+        // 상세 정보 표시 함수
+        function displayDetails(id) {
+            const selectedData = planningData.find(item => item.id === id);
+
+            // 모든 버튼에서 '선택됨' 스타일 제거
+            document.querySelectorAll('#strategy-buttons button').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-offset-2', 'ring-indigo-500');
+            });
+            // 현재 클릭된 버튼에 '선택됨' 스타일 추가
+            const currentButton = document.querySelector(`button[data-id="${id}"]`);
+            if (currentButton) {
+                currentButton.classList.add('ring-4', 'ring-offset-2', 'ring-indigo-500');
+            }
+
+
+            detailTitle.textContent = selectedData.title;
+            detailSubtitle.textContent = selectedData.subtitle;
+            detailRationale.textContent = selectedData.rationale;
+            detailLocations.textContent = selectedData.locations;
+            detailInsight.textContent = selectedData.insight;
+
+            detailSection.classList.remove('hidden');
+            detailSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 초기화
+        createButtons();
+    </script>
+</body>
+</html>
